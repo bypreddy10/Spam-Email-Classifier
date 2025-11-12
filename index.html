@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Spam Email Classifier</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Spam Email Classifier</h1>
+    <form method="POST">
+      <label for="message">Paste email/SMS text</label>
+      <textarea id="message" name="message" rows="8" placeholder="Type or paste message...">{{ text }}</textarea>
+      <button type="submit">Classify</button>
+    </form>
+
+    {% if error %}
+      <div class="card error">
+        <strong>Model issue:</strong> {{ error }}
+      </div>
+    {% endif %}
+
+    {% if result %}
+      <div class="card {{ 'spam' if result == 'Spam' else 'ham' }}">
+        <strong>Prediction:</strong> {{ result }}
+      </div>
+    {% endif %}
+
+    <p class="hint">Model: TF-IDF + Linear SVM</p>
+  </div>
+</body>
+</html>
